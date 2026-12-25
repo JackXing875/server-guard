@@ -1,0 +1,19 @@
+[Unit]
+Description=Keep this server reachable when memory runs out
+Documentation=https://github.com/JackXing875/server-guard
+
+[Service]
+ExecStart=/usr/local/bin/server-guard run
+Restart=always
+RestartSec=2
+OOMScoreAdjust=-1000
+LimitMEMLOCK=infinity
+Nice=-20
+CPUWeight=10000
+IOWeight=10000
+ProtectSystem=full
+ProtectHome=read-only
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

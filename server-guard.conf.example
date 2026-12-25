@@ -1,0 +1,28 @@
+# Copy to ~/.config/server-guard.conf (or /etc/server-guard.conf when run by root).
+# Every setting is optional. The values shown are the defaults.
+# Sizes: "8%" of memory, "12G", or both, in which case the smaller one counts.
+
+pause  = 8% 12G      # less memory available: pause (SIGSTOP) the job that is growing
+stop   = 5% 8G       # still less, free swap included: ask a job to exit (SIGTERM, then SIGKILL)
+kill   = 2.5% 4G     # nearly nothing left, free swap included: SIGKILL at once
+resume = 12% 18G     # this much available again: continue paused jobs, one by one
+
+grace_seconds     = 5     # between SIGTERM and SIGKILL
+pause_max_minutes = 30    # a job is continued after this long even if memory is still short
+min_job           = 0.5%  # jobs smaller than this are counted together, as if they were one
+
+stall         = 60   # percent of time in which everything waited for memory (PSI "full", 10 s):
+                     # pause the job that keeps the kernel busiest
+stall_seconds = 30   # a stall this long gets a job stopped if memory is short as well, or if a
+                     # paused job is stuck in the kernel
+
+oom_score_adj = 250  # for big jobs while memory is short, so that the kernel's own OOM killer
+                     # takes one of them instead of small services; 0 = leave the scores alone
+
+# Never touched, in addition to sshd, shells, tmux, screen and coding agents.
+# A pattern with a "/" is compared with the path of the program, otherwise with its name.
+#protect = jupyter-lab */my-tool/*
+
+disk_min  = 10G      # write a warning to the log when less disk space is left
+gpu_check = yes      # ask nvidia-smi once a minute, only while memory is fine; only warns
+#log = /home/me/.local/state/server-guard.log
